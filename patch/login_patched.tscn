@@ -1,0 +1,223 @@
+[gd_scene load_steps=15 format=3 uid="uid://cq17whptl8ef0"]
+
+[ext_resource type="Script" uid="uid://copn22a76mcv4" path="res://开始和登录/login.gd" id="1_gs08r"]
+[ext_resource type="Texture2D" uid="uid://bg4qj10fkxacd" path="res://开始和登录/开始界面.jpg" id="1_jtu76"]
+[ext_resource type="Texture2D" uid="uid://btt0y3rybwcs3" path="res://战斗素材/逃跑ui/蒙版.png" id="2_4g1us"]
+[ext_resource type="Texture2D" uid="uid://clxjma7gloeer" path="res://背包素材/技能替换/技能替换按钮1.png" id="3_77hs6"]
+[ext_resource type="Texture2D" uid="uid://b1a4n1fy31k1y" path="res://开始和登录/登录界面.png" id="3_gs08r"]
+[ext_resource type="Script" uid="uid://chna4io281ehu" path="res://地图/hover_BigAndAlpha_button.gd" id="4_64ynh"]
+[ext_resource type="FontFile" uid="uid://brbtkprhrpte" path="res://字体/71_SimSun.ttf" id="4_h3f6p"]
+[ext_resource type="FontFile" uid="uid://bf7l8rqf803lm" path="res://字体/方正圆体系列/方正粗圆/方正粗圆简体.ttf" id="5_mc4ui"]
+[ext_resource type="FontFile" uid="uid://bpy03xsheo8dr" path="res://字体/fonts/6284886f.ttf" id="5_pdfa7"]
+[ext_resource type="Texture2D" uid="uid://cih8o848ospop" path="res://战斗素材/逃跑ui/逃跑框.png" id="10_fqqqo"]
+[ext_resource type="Texture2D" uid="uid://dg68glxvoa64a" path="res://背包素材/装备/确定按钮.png" id="11_swhtw"]
+[ext_resource type="Texture2D" uid="uid://bg7acvrxt5key" path="res://背包素材/技能替换/退出按钮1(2).png" id="12_jxa4m"]
+[ext_resource type="Texture2D" uid="uid://b6hbcpq36dyde" path="res://背包素材/技能替换/退出按钮2 (2).png" id="13_vxsib"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_22efi"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Login" type="Node2D"]
+script = ExtResource("1_gs08r")
+
+[node name="BG" type="TextureRect" parent="."]
+offset_top = -11.0
+offset_right = 961.0
+offset_bottom = 549.0
+scale = Vector2(1.33107, 1.33107)
+texture = ExtResource("1_jtu76")
+
+[node name="BeginButton" type="TextureButton" parent="."]
+offset_left = 567.0
+offset_top = 588.0
+offset_right = 720.0
+offset_bottom = 729.0
+mouse_default_cursor_shape = 2
+
+[node name="DeleteButton" type="TextureButton" parent="."]
+offset_left = 1062.0
+offset_top = 646.0
+offset_right = 1146.0
+offset_bottom = 672.0
+scale = Vector2(2.35595, 2.35595)
+texture_normal = ExtResource("3_77hs6")
+script = ExtResource("4_64ynh")
+
+[node name="label" type="RichTextLabel" parent="DeleteButton"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 109.0
+offset_bottom = 40.0
+scale = Vector2(0.75, 0.75)
+theme_override_colors/font_outline_color = Color(0.0430392, 0.0430392, 0.0430392, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 11
+theme_override_fonts/normal_font = ExtResource("5_pdfa7")
+theme_override_font_sizes/normal_font_size = 22
+text = "删除存档"
+
+[node name="Control" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="dimBg" type="TextureRect" parent="Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.53796, 1.53796)
+mouse_filter = 0
+texture = ExtResource("2_4g1us")
+
+[node name="BG" type="TextureRect" parent="Control"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 226.0
+offset_right = 993.0
+offset_bottom = 510.0
+texture = ExtResource("3_gs08r")
+
+[node name="多多号" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 484.0
+offset_top = 306.0
+offset_right = 631.0
+offset_bottom = 329.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("4_h3f6p")
+theme_override_font_sizes/font_size = 19
+text = "12345678"
+
+[node name="输入宠物名称" type="LineEdit" parent="Control"]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 348.0
+offset_right = 655.0
+offset_bottom = 381.0
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_h3f6p")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxFlat_22efi")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_22efi")
+theme_override_styles/normal = SubResource("StyleBoxFlat_22efi")
+
+[node name="rule" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 453.0
+offset_right = 1129.0
+offset_bottom = 610.0
+theme_override_colors/font_color = Color(0.988235, 0.968627, 0.94902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 11
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("5_mc4ui")
+theme_override_font_sizes/font_size = 24
+text = "游玩须知：
+1.点击“注册账号”可自行注册多多号并设置密码，无需加群获取密码。
+2.本游戏完全免费！禁止售卖。严禁任何形式擦边！
+3.严肃支持正版奥拉星运营！
+4.q群1132147029内有大量游戏攻略！"
+
+[node name="忘记账号" type="TextureButton" parent="Control"]
+layout_mode = 0
+offset_left = 684.0
+offset_top = 393.0
+offset_right = 806.0
+offset_bottom = 426.0
+mouse_default_cursor_shape = 2
+
+[node name="登录" type="TextureButton" parent="Control"]
+layout_mode = 0
+offset_left = 811.0
+offset_top = 300.0
+offset_right = 938.0
+offset_bottom = 382.0
+mouse_default_cursor_shape = 2
+
+[node name="Control2" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="dimBg" type="TextureRect" parent="Control2"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.53796, 1.53796)
+mouse_filter = 0
+texture = ExtResource("2_4g1us")
+
+[node name="BG" type="TextureRect" parent="Control2"]
+layout_mode = 0
+offset_left = 483.0
+offset_top = 245.0
+offset_right = 831.0
+offset_bottom = 512.0
+texture = ExtResource("10_fqqqo")
+
+[node name="ColorRect" type="ColorRect" parent="Control2"]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 381.0
+offset_right = 742.0
+offset_bottom = 421.0
+color = Color(0.901961, 0.988235, 0.996078, 1)
+
+[node name="SureButton" type="TextureButton" parent="Control2"]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 457.0
+offset_right = 724.0
+offset_bottom = 502.0
+scale = Vector2(0.688701, 0.688701)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_swhtw")
+
+[node name="ExitButton" type="TextureButton" parent="Control2"]
+layout_mode = 0
+offset_left = 799.0
+offset_top = 250.0
+offset_right = 820.0
+offset_bottom = 271.0
+scale = Vector2(1.40081, 1.40081)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_jxa4m")
+texture_pressed = ExtResource("13_vxsib")
+
+[node name="rule2" type="Label" parent="Control2"]
+layout_mode = 0
+offset_left = 581.0
+offset_top = 390.0
+offset_right = 867.0
+offset_bottom = 514.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("4_h3f6p")
+theme_override_font_sizes/font_size = 22
+text = "确定删除存档吗"
+
+[node name="rule" type="Label" parent="Control2"]
+layout_mode = 0
+offset_left = 977.0
+offset_top = 510.0
+offset_right = 1263.0
+offset_bottom = 667.0
+theme_override_colors/font_color = Color(0.988235, 0.968627, 0.94902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 8
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("5_mc4ui")
+theme_override_font_sizes/font_size = 22
+text = "点击“注册账号”可自行注册多多
+号并设置密码。
+本游戏完全免费！禁止售卖。
+支持正版奥拉星运营！"
