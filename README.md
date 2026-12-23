@@ -20,6 +20,26 @@
 | [`screenshots/overlay.png`](screenshots/overlay.png) | 注册弹层渲染截图 |
 | [`screenshots/register.png`](screenshots/register.png) | 登录面板「注册账号」入口渲染截图 |
 
+## 下载（Releases）
+
+自注册版成品见 [Releases · v1.2.0-selfreg](https://github.com/FanhuaAwA/Aolaxing/releases/tag/v1.2.0-selfreg)：
+
+| 附件 | 说明 |
+| --- | --- |
+| `AolaAUR-v1.2.0-selfreg.exe` | 自注册版可执行文件（原版 exe 副本，未改动） |
+| `AolaAUR-v1.2.0-selfreg.pck.part1` ~ `part3` | 补丁后的 PCK 分卷。GitHub 单个附件上限 2GB，完整 PCK 为 4,898,000,401 字节 |
+
+下载后在同一目录拼接分卷并校验：
+
+```bat
+copy /b "AolaAUR-v1.2.0-selfreg.pck.part1"+"AolaAUR-v1.2.0-selfreg.pck.part2"+"AolaAUR-v1.2.0-selfreg.pck.part3" "AolaAUR-v1.2.0-selfreg.pck"
+certutil -hashfile "AolaAUR-v1.2.0-selfreg.pck" SHA256
+```
+
+拼接后的 `AolaAUR-v1.2.0-selfreg.pck` SHA-256 应为 `EFA9AF8A0908049B4E401317F81E5BB52B13175B71B6E205A2EE3942F7AA825B`（附件文件名只保留 ASCII，完整校验值见该 Release 页面与 [`docs/发布说明.md`](docs/发布说明.md)）。
+
+> exe 会按自身文件名寻找同名 `.pck`，请保持 `AolaAUR-v1.2.0-selfreg.exe` 与拼接出的 `AolaAUR-v1.2.0-selfreg.pck` 在同一目录且基名一致；若自行重命名，请把 pck 改成与 exe 相同的基名。
+
 ## 原版账号如何工作
 
 - 程序为 Godot 4.4.1 导出，PCK v2 目录未加密；账号体系**完全本地、无服务器**。
