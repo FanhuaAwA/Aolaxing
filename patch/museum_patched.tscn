@@ -1,0 +1,68 @@
+[gd_scene load_steps=6 format=3 uid="uid://bgrkdvwyn4yd6"]
+
+[ext_resource type="Texture2D" uid="uid://bnc6qv7i1cbat" path="res://地图/异空间的子场景/艺术之都/艺术馆.png" id="1_nw2pm"]
+[ext_resource type="Texture2D" uid="uid://do3ht2ga76itl" path="res://地图/异空间的子场景/艺术之都/蒙娜丽莎.png" id="2_a7kng"]
+[ext_resource type="Script" uid="uid://ukkt0yeku4fm" path="res://地图/map_exit.gd" id="2_qrs5t"]
+[ext_resource type="Texture2D" uid="uid://7nhnr31k0wbs" path="res://地图/异空间的子场景/艺术之都/screenshot_20261122_122935_com.huawei.hmos.photos.png" id="3_nwhxw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_615ld"]
+size = Vector2(78, 158)
+
+[node name="艺术馆" type="Node2D"]
+
+[node name="BG" type="TextureRect" parent="."]
+offset_left = -108.0
+offset_top = -18.0
+offset_right = 1874.0
+offset_bottom = 1176.0
+scale = Vector2(0.762558, 0.762558)
+texture = ExtResource("1_nw2pm")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 1003.0
+offset_top = 92.0
+offset_right = 1109.0
+offset_bottom = 223.0
+scale = Vector2(1.23644, 1.23644)
+texture = ExtResource("2_a7kng")
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect"]
+layout_mode = 0
+offset_left = 11.3228
+offset_top = 27.4983
+offset_right = 1195.32
+offset_bottom = 1353.5
+scale = Vector2(0.0681874, 0.0681874)
+texture = ExtResource("3_nwhxw")
+
+[node name="传送区域" type="Node2D" parent="."]
+
+[node name="艺术广场" type="Area2D" parent="传送区域"]
+position = Vector2(-641, -336)
+collision_layer = 4
+script = ExtResource("2_qrs5t")
+target_scene_path = "uid://xhsqq8k0goo0"
+destination_name = "艺术广场"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="传送区域/艺术广场"]
+position = Vector2(721, 485)
+shape = SubResource("RectangleShape2D_615ld")
+
+[node name="博物馆大厅" type="Area2D" parent="传送区域"]
+position = Vector2(91, -297)
+collision_layer = 4
+script = ExtResource("2_qrs5t")
+target_scene_path = "uid://4pi2x632ko1g"
+destination_name = "博物馆大厅"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="传送区域/博物馆大厅"]
+position = Vector2(721, 485)
+shape = SubResource("RectangleShape2D_615ld")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 1011.0
+offset_top = 289.0
+offset_right = 1251.0
+offset_bottom = 364.0
+theme_override_font_sizes/font_size = 18
+text = "拒绝倒卖，支持正版奥拉星运营！"

@@ -11,7 +11,9 @@
 | [`docs/报告.md`](docs/报告.md) | 完整逆向分析与补丁报告：原版账号机制、密码算法、补丁实现、构建与验证过程 |
 | [`tools/keygen.py`](tools/keygen.py) | **原版账号算法复现工具**（计算管理员密码、由设备哈希推导多多号、读取本机身份信息） |
 | [`patch/login_patched.gd`](patch/login_patched.gd) | 补丁后的登录脚本源码（新增「注册账号」入口与本地密码校验） |
-| [`patch/login_patched.tscn`](patch/login_patched.tscn) | 更新了「游玩须知」文案的登录场景 |
+| [`patch/login_patched.tscn`](patch/login_patched.tscn) | 更新了「游玩须知」文案、并去除 QQ 群与作者信息的登录场景 |
+| [`patch/loading_patched.tscn`](patch/loading_patched.tscn) | 清理加载页（`scenes/tscn_loading.tscn`）中 QQ 群/作者信息的场景 |
+| [`patch/museum_patched.tscn`](patch/museum_patched.tscn) | 清理艺术馆（`异空间的子场景/艺术之都/艺术馆.tscn`）中 QQ 群/作者信息的场景 |
 | [`patch/login_patched.gdc`](patch/login_patched.gdc) | 由上述源码编译出的 Godot 4.4.1 字节码（实际注入 PCK 的文件） |
 | [`patch/apply_patch.py`](patch/apply_patch.py) | 将新脚本/场景追加进 PCK 并更新目录表（offset / size / MD5）的打包脚本 |
 | [`tests/`](tests/) | Godot 4.4.1 无头自动化测试工程（36 项断言，覆盖注册/登录/旧身份兼容） |
@@ -104,6 +106,7 @@ registered_locally: False
 - 登录校验逻辑：身份中含 `password_hash` 时优先校验本地哈希；否则退回原版 `_calculate_password` 算法，**旧身份文件与管理员发放的旧密码继续有效**。
 - 保存 `authorized` 状态时会保留 `password_salt` / `password_hash`；同一台电脑可再次点「注册账号」覆盖为新的多多号与密码（`authorized` 重置为 `false`）。
 - 「忘记账号」「删除存档」「未开放宠物/王者装备锁定」、动物园存档校验等原有逻辑均未改动。
+- **内容清理**：登录页「游玩须知」、加载页（`scenes/tscn_loading.tscn`）与艺术馆场景（`地图/异空间的子场景/艺术之都/艺术馆.tscn`）中的 QQ 群号、加群引导文案及 B 站作者署名全部移除；被替换文件的旧数据区已清零，整包扫描无残留（来源说明中也不再出现具体 QQ 群号与作者名）。
 
 更详细的改动列表见 [`docs/报告.md`](docs/报告.md) 第四节。
 
@@ -123,12 +126,14 @@ registered_locally: False
 gdre_tools --headless --compile=patch/login_patched.gd --bytecode=4.3.0-stable --output=patch/out
 # 产物即 patch/login_patched.gdc（GDSC，字节码版本 100，与 4.4.1 兼容）
 
-# 2) 复制原版 exe/pck 到新目录，追加新文件并更新 PCK 目录表
+# 2) 复制原版 exe/pck 到新目录，追加新文件并更新 PCK 目录表（同时清零被替换文件的旧数据区）
 python patch/apply_patch.py \
   --src-dir "<原版目录>" \
   --dst-dir "<输出目录>" \
   --login-gdc patch/login_patched.gdc \
-  --login-tscn patch/login_patched.tscn
+  --login-tscn patch/login_patched.tscn \
+  --loading-tscn patch/loading_patched.tscn \
+  --museum-tscn patch/museum_patched.tscn
 ```
 
 > 原版 `login.gd` 经 GDRE 反编译→重编译后与原 `login.gdc` **逐字节相同**（MD5 `417a2bccddf8b197b5c837a107f84515`），说明编辑后的脚本可由同一工具链重新编译并注入。
@@ -145,6 +150,7 @@ python patch/apply_patch.py \
 
   覆盖：注册弹层与按钮、非法多多号/过短密码/两次不一致拦截、注册写盘（`authorized=false`、哈希/盐/设备哈希）、错误密码拒绝、正确密码进入 `res://地图/主题公园.tscn` 并写回 `authorized=true`、重启免密、重新注册覆盖与旧密码失效、旧身份 + 原版密码（`1000000001 → 69950007`）登录、「忘记账号」原流程。
 - 补丁版游戏 exe 以 `--headless` 启动，日志正常初始化、无脚本解析或运行错误。
+- 内容清理校验：最终 PCK 整包扫描 QQ 群号/QQ 号、加群引导文案、作者 B 站署名等关键词均为 0 命中。
 - 界面渲染见 [`screenshots/register.png`](screenshots/register.png) 与 [`screenshots/overlay.png`](screenshots/overlay.png)。
 
 ## 文件核对
@@ -152,14 +158,16 @@ python patch/apply_patch.py \
 | 文件 | 大小（字节） | SHA-256 |
 | --- | ---: | --- |
 | 奥拉星AURv1.2.0_电脑版.exe | 97,766,400 | `00B78800DEF67EFEBF60AA3CDFB52C9F8D2DF89E5AD6096E95D7F8AA8A06606F` |
-| 奥拉星AURv1.2.0_电脑版.pck | 4,897,994,730 | `A09B64679A333CC650705ACCAF83B95B317B4817FB7A645E4D8D234552C1D1FD` |
+| 奥拉星AURv1.2.0_电脑版.pck | 4,898,000,401 | `EFA9AF8A0908049B4E401317F81E5BB52B13175B71B6E205A2EE3942F7AA825B` |
 
 补丁注入的条目：
 
 | PCK 内路径 | 大小（字节） | MD5 |
 | --- | ---: | --- |
 | `开始和登录/login.gdc` | 21,523 | `d8a7fd93f04a3ff847626a7ab9dbbff3` |
-| `开始和登录/login.tscn` | 7,810 | `57b13e44d9a4fc564e1cb6c6ebd0f3c0` |
+| `开始和登录/login.tscn` | 7,802 | `e0f0f922fe8a1080b3d5557f232c166a` |
+| `scenes/tscn_loading.tscn` | 3,208 | `8b9af4e85d218e0f8c9533ff71ce4a20` |
+| `地图/异空间的子场景/艺术之都/艺术馆.tscn` | 2,465 | `4b6bb87e8b4fbd91893fa8ab4ccca9eb` |
 
 在文件所在目录打开 PowerShell，运行以下命令即可逐项比对。摘要一致表示文件与本次记录的样本一致。
 

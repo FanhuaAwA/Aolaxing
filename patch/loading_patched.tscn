@@ -1,0 +1,87 @@
+[gd_scene load_steps=9 format=3 uid="uid://cddaova15g62g"]
+
+[ext_resource type="Texture2D" uid="uid://djlbsog5dlnms" path="res://战斗素材/战斗默认大背景.png" id="1_v3l68"]
+[ext_resource type="Texture2D" uid="uid://c1s8336yi5s1n" path="res://scenes/加载画面/加载bg2.png" id="2_0xcjg"]
+[ext_resource type="Texture2D" uid="uid://bjmy3ol2k18kj" path="res://scenes/加载画面/bg_加载.png" id="3_o1nhk"]
+[ext_resource type="Texture2D" uid="uid://btua8tvb34srr" path="res://scenes/加载画面/Bg_加载2.png" id="4_s7aie"]
+[ext_resource type="Texture2D" uid="uid://bfusx214382hw" path="res://scenes/加载画面/进度条bg.png" id="5_j8aqu"]
+[ext_resource type="Texture2D" uid="uid://5mop17e1w4fq" path="res://scenes/加载画面/进度条空.png" id="6_jau3f"]
+[ext_resource type="Texture2D" uid="uid://bmdm0cc7emlos" path="res://scenes/加载画面/进度条满.png" id="7_lfo7m"]
+[ext_resource type="FontFile" uid="uid://brbtkprhrpte" path="res://字体/71_SimSun.ttf" id="8_0xcjg"]
+
+[node name="TscnLoading" type="Node2D"]
+
+[node name="BG" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.33276, 1.33276)
+texture = ExtResource("1_v3l68")
+
+[node name="BG2" type="TextureRect" parent="."]
+offset_left = 391.0
+offset_top = 153.0
+offset_right = 899.0
+offset_bottom = 418.0
+texture = ExtResource("2_0xcjg")
+
+[node name="TextureRect" type="TextureRect" parent="BG2"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 19.0
+offset_right = 1271.0
+offset_bottom = 748.0
+scale = Vector2(0.310281, 0.310281)
+texture = ExtResource("3_o1nhk")
+
+[node name="TextureRect2" type="TextureRect" parent="BG2"]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 158.0
+offset_right = 524.0
+offset_bottom = 240.0
+scale = Vector2(0.830402, 0.830402)
+texture = ExtResource("4_s7aie")
+
+[node name="进度条bg" type="TextureRect" parent="."]
+offset_left = 451.0
+offset_top = 445.0
+offset_right = 852.0
+offset_bottom = 475.0
+texture = ExtResource("5_j8aqu")
+
+[node name="进度条" type="TextureProgressBar" parent="."]
+offset_left = 447.0
+offset_top = 440.0
+offset_right = 841.0
+offset_bottom = 481.0
+texture_under = ExtResource("6_jau3f")
+texture_progress = ExtResource("7_lfo7m")
+
+[node name="label" type="Label" parent="."]
+offset_left = 459.0
+offset_top = 482.0
+offset_right = 849.0
+offset_bottom = 505.0
+theme_override_colors/font_color = Color(0.997637, 0.987734, 0.997302, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("8_0xcjg")
+theme_override_font_sizes/font_size = 21
+text = "正在进入..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="label2" type="Label" parent="."]
+offset_left = 797.0
+offset_top = 617.0
+offset_right = 1251.0
+offset_bottom = 699.0
+theme_override_colors/font_color = Color(0.997637, 0.987734, 0.997302, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("8_0xcjg")
+theme_override_font_sizes/font_size = 23
+text = "本复刻免费
+请勿售卖，尊重版权，支持正版奥拉星运营"
+horizontal_alignment = 1
+vertical_alignment = 1

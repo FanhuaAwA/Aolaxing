@@ -19,7 +19,8 @@ import sys
 
 EXE_NAME = "奥拉星AURv1.2.0_电脑版.exe"
 PCK_NAME = "奥拉星AURv1.2.0_电脑版.pck"
-TARGETS = ("开始和登录/login.gdc", "开始和登录/login.tscn")
+LOADING_PATH = "scenes/tscn_loading.tscn"
+MUSEUM_PATH = "地图/异空间的子场景/艺术之都/艺术馆.tscn"
 
 
 def parse_pck(f):
@@ -78,7 +79,8 @@ def main():
     ap.add_argument("--dst-dir", required=True)
     ap.add_argument("--login-gdc", required=True)
     ap.add_argument("--login-tscn", required=True)
-    ap.add_argument("--jobs", default="0")
+    ap.add_argument("--loading-tscn", default="", help="替换加载页场景（去除 QQ 群文案后的 tscn）")
+    ap.add_argument("--museum-tscn", default="", help="替换艺术馆场景（去除 QQ 群文案后的 tscn）")
     args = ap.parse_args()
 
     src_pck = os.path.join(args.src_dir, PCK_NAME)
@@ -97,6 +99,10 @@ def main():
         "开始和登录/login.gdc": open(args.login_gdc, "rb").read(),
         "开始和登录/login.tscn": open(args.login_tscn, "rb").read(),
     }
+    if args.loading_tscn:
+        payloads[LOADING_PATH] = open(args.loading_tscn, "rb").read()
+    if args.museum_tscn:
+        payloads[MUSEUM_PATH] = open(args.museum_tscn, "rb").read()
 
     print("[1/4] 复制 exe ...")
     if os.path.exists(dst_exe):
@@ -115,6 +121,7 @@ def main():
     with open(dst_pck, "r+b") as f:
         file_base, entries, pack_version, ver, flags = parse_pck(f)
         print(f"  PCK v{pack_version} / Godot {ver[0]}.{ver[1]}.{ver[2]} / files={len(entries)} / file_base={file_base:#x}")
+        new_ranges = {}
         for path, data in payloads.items():
             if path not in entries:
                 print(f"  找不到目录条目: {path}")
@@ -137,7 +144,31 @@ def main():
             f.write(struct.pack("<QQ", rel_offset, len(data)))
             f.write(digest)
             f.write(struct.pack("<I", ent["flags"]))
+            new_ranges[path] = (abs_offset, abs_offset + len(data))
             print(f"  {path}: {ent['size']} -> {len(data)} 字节, offset {rel_offset:#x}, md5 {digest.hex()}")
+        # 清零被替换文件的旧数据区（目录已指向新副本，旧区间不再被引用），避免包内残留旧文案
+        for path in payloads:
+            ent = entries[path]
+            old_start = file_base + ent["offset"]
+            old_end = old_start + ent["size"]
+            overlap = False
+            for p2, e2 in entries.items():
+                if p2 == path:
+                    continue
+                if p2 in new_ranges:
+                    s2, e2r = new_ranges[p2]
+                else:
+                    s2 = file_base + e2["offset"]
+                    e2r = s2 + e2["size"]
+                if old_start < e2r and s2 < old_end:
+                    overlap = True
+                    break
+            if overlap:
+                print(f"  跳过清零（旧数据区与其他条目重叠）: {path}")
+                continue
+            f.seek(old_start)
+            f.write(b"\0" * ent["size"])
+            print(f"  清零旧数据: {path} ({ent['size']} 字节 @ {old_start:#x})")
         f.flush()
         os.fsync(f.fileno())
 

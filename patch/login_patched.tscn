@@ -120,10 +120,10 @@ theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("5_mc4ui")
 theme_override_font_sizes/font_size = 24
 text = "游玩须知：
-1.点击“注册账号”可自行注册多多号并设置密码，无需加群获取密码。
+1.点击“注册账号”可自行注册多多号并设置密码，无需管理员发放密码。
 2.本游戏完全免费！禁止售卖。严禁任何形式擦边！
 3.严肃支持正版奥拉星运营！
-4.q群1132147029内有大量游戏攻略！"
+4.请合理安排游戏时间。"
 
 [node name="忘记账号" type="TextureButton" parent="Control"]
 layout_mode = 0
